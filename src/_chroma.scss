@@ -1,110 +1,137 @@
 @use "sass:color";
 
 .chroma {
+  // Line numbers and highlighted lines
+  .ln,
+  .lnt {
+    color: $overlay1;
+  }
+  .hl {
+    background-color: color.change($text, $alpha: 0.07);
+  }
+
   // Comments
   .c,
   .c1,
-  .ch,
   .cm,
   .cs {
-    color: $overlay0;
+    color: $overlay2;
+    font-style: italic;
   }
 
-  // Preprocessor, delimiters, functions, escapes, regex
-  .cp,
-  .cpf,
-  .dl,
-  .nf,
-  .se,
-  .sr {
-    color: $blue;
+  // Shebang
+  .ch {
+    color: $pink;
+    font-style: italic;
   }
 
-  // Keywords
-  .k,
-  .kd,
-  .kr,
-  .nt {
-    color: $mauve;
-  }
-  .kp {
-    color: $mauve;
-    font-weight: bold;
-  }
-
-  // Types, constants, classes, namespaces, attributes, labels
-  .kc,
-  .kn,
-  .kt,
-  .na,
-  .nc,
-  .nl,
-  .nn,
-  .no,
-  .vc,
-  .vi {
+  // Preprocessor directives
+  .cp {
     color: $yellow;
   }
 
-  // Numbers, builtins, variables, output
-  .bp,
-  .go,
-  .il,
-  .nb,
-  .nv,
-  .nx,
-  .vg,
+  // Keywords, storage, primitive types, word operators
+  .k,
+  .kd,
+  .kn,
+  .kp,
+  .kr,
+  .kt,
+  .ow {
+    color: $mauve;
+  }
+
+  // Booleans, constants, numbers
+  .kc,
+  .no,
   .m,
   .mb,
   .mf,
   .mh,
   .mi,
-  .mo {
+  .mo,
+  .il {
     color: $peach;
+  }
+
+  // Decorators
+  .nd {
+    color: $peach;
+    font-style: italic;
+  }
+
+  // Functions
+  .nf {
+    color: $blue;
+    font-style: italic;
+  }
+
+  // Magic functions (__init__)
+  .fm {
+    color: $sky;
+    font-style: italic;
+  }
+
+  // Tags, keys
+  .nt,
+  .py {
+    color: $blue;
+  }
+
+  // Classes, types, exceptions
+  .nc,
+  .ne {
+    color: $yellow;
+    font-style: italic;
+  }
+
+  // Namespaces, attributes
+  .nn,
+  .na {
+    color: $yellow;
+  }
+
+  // Built-ins, HTML entities
+  .nb,
+  .ni {
+    color: $red;
+  }
+
+  // self / cls
+  .bp {
+    color: $red;
+    font-style: italic;
   }
 
   // Strings
   .s,
   .s1,
   .s2,
-  .sa,
   .sb,
   .sc,
   .sd,
   .sh,
-  .si,
-  .ss,
-  .sx {
+  .sx,
+  .dl,
+  .cpf {
     color: $green;
   }
 
-  // Operators and generic headings
-  .o,
-  .gh,
-  .gu {
-    color: $sky;
-  }
-  .ow {
-    color: $sky;
-    font-weight: bold;
+  // String prefixes (f, b, r)
+  .sa {
+    color: $green;
+    font-style: italic;
   }
 
-  // Errors and exceptions
-  .ne,
-  .gr,
-  .gt {
-    color: $maroon;
-  }
-
-  // Decorators, entities
-  .nd,
-  .ni {
+  // Escape sequences, regex
+  .se,
+  .sr {
     color: $pink;
   }
 
-  // Name
-  .n {
-    color: $lavender;
+  // Operators
+  .o {
+    color: $teal;
   }
 
   // Punctuation
@@ -112,29 +139,59 @@
     color: $overlay2;
   }
 
-  // Whitespace
-  .w {
-    color: $surface0;
+  // Names, variables, labels, symbols, string interpolation
+  .n,
+  .nx,
+  .nl,
+  .nv,
+  .vc,
+  .vg,
+  .vi,
+  .vm,
+  .si,
+  .ss {
+    color: $text;
   }
 
-  // Generic styles
-  .gp {
-    color: $overlay0;
-    font-weight: bold;
+  // Generic: headings
+  .gh {
+    color: $blue;
   }
+  .gu {
+    color: $peach;
+  }
+
+  // Generic: errors
+  .gr,
+  .gt {
+    color: $red;
+  }
+
+  // Generic: output and prompts
+  .go,
+  .gp {
+    color: $overlay2;
+  }
+
+  // Generic: diffs
   .gd {
-    color: $text;
-    background-color: color.change($red, $alpha: 0.15);
+    color: $red;
   }
   .gi {
-    color: $text;
-    background-color: color.change($green, $alpha: 0.15);
+    color: $green;
   }
+
+  // Generic: emphasis
   .ge {
+    color: $red;
     font-style: italic;
   }
   .gs {
+    color: $red;
     font-weight: bold;
+  }
+  .gl {
+    text-decoration: underline;
   }
 
   // .err is intentionally unstyled:
