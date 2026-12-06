@@ -217,7 +217,7 @@ $lvl3: if($isDark, $base, $crust);
   --color-diff-removed-row-border: #{color.change($red, $alpha: 0.07)};
   --color-diff-moved-row-border: #{color.change($yellow, $alpha: 0.07)};
   --color-diff-added-row-border: #{color.change($green, $alpha: 0.07)};
-  --color-diff-inactive: #{$overlay2};
+  --color-diff-inactive: #{$surface0};
   --color-error-border: #{$red};
   --color-error-bg: #{color.change($red, $alpha: 15%)};
   --color-error-bg-active: #{color.change($red, $alpha: 45%)};
@@ -309,7 +309,7 @@ $lvl3: if($isDark, $base, $crust);
   --color-label-hover-bg: #{ctx_lighten($surface0, 3%)};
   --color-label-active-bg: #{ctx_lighten($surface0, 6%)};
   --color-accent: var(--color-primary-light-1);
-  --color-small-accent: var(--color-primary-light-5);
+  --color-small-accent: var(--color-primary-dark-2);
   --color-active-line: #{$surface1};
 
   /* tooltips */
@@ -423,6 +423,10 @@ $lvl3: if($isDark, $base, $crust);
 
 .inline-code-block {
   color: #{$crust};
+}
+
+.viewed-file-checked-form {
+  color: var(--color-primary-contrast);
 }
 
 ::selection {
